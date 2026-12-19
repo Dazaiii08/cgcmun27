@@ -1,0 +1,24 @@
+import type { Metadata } from 'next'
+import PageHero from '@/components/PageHero'
+import { AccordionItem } from '@/components/Accordion'
+import { Reveal } from '@/components/Reveal'
+import { HUB } from '@/data/hub'
+export const metadata: Metadata = { title: 'Delegate Hub', description: 'Delegate guidelines, registration instructions, committee resources, travel and support for CGC International MUN 2027.' }
+
+export default function DelegateHub() {
+  return (
+    <>
+      <PageHero eyebrow="Delegate Hub" title="Everything a delegate needs." lead="Answers and resources for CGC International MUN 2027. Anything not yet confirmed is marked TBA." />
+      <section className="section !pt-12">
+        <div className="container-x grid gap-12 lg:grid-cols-[220px_1fr]">
+          <nav aria-label="Hub sections" className="hidden lg:block"><ul className="sticky top-28 space-y-1">{HUB.map((s) => <li key={s.id}><a href={`#${s.id}`} className="block rounded-lg px-3 py-2 text-sm font-semibold uppercase tracking-[.1em] text-wine hover:bg-burgundy/10">{s.title}</a></li>)}</ul></nav>
+          <div className="space-y-14">
+            {HUB.map((s) => (
+              <Reveal key={s.id}><section id={s.id} className="scroll-mt-28"><h2 className="text-3xl">{s.title}</h2><div className="mt-3 border-t border-burgundy/20">{s.items.map((it) => <AccordionItem key={it.q} {...it} />)}</div></section></Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+    </>
+  )
+}

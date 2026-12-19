@@ -32,7 +32,7 @@ export const NAV = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/committees', label: 'Committees' },
-  { href: '/schedule', label: 'Schedule' },
+  { href: '/evenings', label: 'Evenings' },
   { href: '/secretariat', label: 'Secretariat' },
   { href: '/sponsors', label: 'Partners' },
   { href: '/delegate-hub', label: 'Delegate Hub' },

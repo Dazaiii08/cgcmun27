@@ -46,6 +46,12 @@ export const IMAGES = {
     uncsw: img('/images/executive-board/uncsw-eb.jpg', 'UNCSW Executive Board poster', 1080, 1350, 'UNCSW Executive Board'),
     prayaas: img('/images/executive-board/prayaas-eb.jpg', 'PRAYAAS Executive Board poster', 1080, 1350, 'PRAYAAS Executive Board'),
   },
+  /** Social evening posters (30 January 2027). */
+  socials: {
+    goldenRendezvous: img('/images/socials/golden-rendezvous.jpg', 'The Golden Rendezvous, the social evening of CGC MUN’27: poster', 1016, 1350, 'The Golden Rendezvous'),
+    promNight: img('/images/socials/prom-night.jpg', 'The Prom Night: poster', 1016, 1350, 'The Prom Night'),
+    socialNight: img('/images/socials/social-night.jpg', 'The Social Night: poster', 1016, 1350, 'The Social Night'),
+  },
   /** Secretariat portraits — add files here when confirmed (see IMAGE-GUIDE.md). */
   secretariat: {
     secretaryGeneral: img('/images/executive-board/secretary-general.jpg', 'Secretary-General', 800, 1000, 'Secretary-General'),

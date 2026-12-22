@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import PageHero from '@/components/PageHero'
+import Image from 'next/image'
 import SmartImage from '@/components/SmartImage'
 import Button from '@/components/Button'
 import { MaskReveal, Reveal } from '@/components/Reveal'
@@ -22,7 +23,7 @@ export default function About() {
       <PageHero eyebrow="About" title="A conference built on dialogue." lead={`CGC International MUN is a university-hosted Model United Nations conference. The ${SITE.edition} takes place on ${SITE.dates} at ${SITE.venue}.`} />
       <section className="section">
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
-          <MaskReveal from="left"><div className="mx-auto max-w-sm"><SmartImage asset={IMAGES.committees.unga} className="rounded-xl shadow-[0_30px_60px_-30px_rgba(84,39,45,.7)]" sizes="400px" /></div></MaskReveal>
+          <MaskReveal from="left"><div className="mx-auto max-w-md"><a href={IMAGES.promo.eventPoster.src} target="_blank" rel="noopener noreferrer" aria-label="Open the event poster full size" className="block"><SmartImage asset={IMAGES.promo.eventPoster} className="rounded-xl shadow-[0_30px_60px_-30px_rgba(84,39,45,.7)]" sizes="(min-width:768px) 448px, 90vw" /></a></div></MaskReveal>
           <div>
             <Reveal><p className="eyebrow">The 10th Edition</p><h2 className="mt-3 text-[clamp(2rem,4.4vw,3.4rem)]">Ten editions. A decade of dialogue.</h2></Reveal>
             <Reveal delay={0.1}><p className="mt-5 text-lg text-brown">The tenth edition is a milestone for CGC International MUN. It is marked across the conference by dedicated 10th Edition branding and a theme of global diplomacy, dialogue, international collaboration and diverse perspectives.</p></Reveal>
@@ -38,7 +39,25 @@ export default function About() {
           <div className="mt-8 grid gap-8 md:grid-cols-3">
             {expect.map(([t, d], i) => <Reveal key={t} delay={i * 0.1}><div className="border-t-2 border-burgundy pt-5"><span className="font-serif text-3xl text-gold-deep">0{i + 1}</span><h3 className="mt-2 text-2xl">{t}</h3><p className="mt-2 text-brown">{d}</p></div></Reveal>)}
           </div>
-          <Reveal><div className="mt-14 rounded-2xl border border-dashed border-burgundy/40 p-6 text-center"><p className="eyebrow">Previous editions</p><p className="mx-auto mt-2 max-w-xl text-brown">Highlights and photographs from previous editions will be added here once authentic material is supplied.</p></div></Reveal>
+          {IMAGES.gallery.length > 0 && (
+            <div className="mt-16">
+              <Reveal><p className="eyebrow text-center">Previous editions</p></Reveal>
+              <Reveal>
+                <div className="mt-8 grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
+                  {IMAGES.gallery.map((g, i) => {
+                    const wide = i === 0 || i === 11
+                    return (
+                      <a key={g.src} href={g.src} target="_blank" rel="noopener noreferrer" aria-label="Open photograph"
+                        className={`group relative block overflow-hidden rounded-xl border border-burgundy/15 bg-parchment ${wide ? 'col-span-2 aspect-[2/1] md:aspect-auto' : 'aspect-[3/2]'}`}>
+                        <Image src={g.src} alt={g.alt} fill sizes={wide ? '(min-width:768px) 50vw, 100vw' : '(min-width:768px) 25vw, 50vw'}
+                          className="object-cover transition-transform duration-700 group-hover:scale-[1.04]" />
+                      </a>
+                    )
+                  })}
+                </div>
+              </Reveal>
+            </div>
+          )}
           <div className="mt-12 text-center"><Button href="/register">Register as delegate</Button></div>
         </div>
       </section>

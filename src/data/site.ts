@@ -14,18 +14,25 @@ export const SITE = {
   editionNumber: 10,
   // Contact details printed on the official posters
   contact: {
-    phones: ['78074 77374', '98778 01020'],
+    phones: ['70099 11708', '98778 01020'],
     email: 'cgcinternationalmun2027@gmail.com',
     instagram: 'cgcmun27',
     instagramUrl: 'https://www.instagram.com/cgcmun27',
+    facebookUrl: 'https://www.facebook.com/cgcmun',
+    partnerEmail: 'businessdevelopmentcgcmun27@gmail.com',
   },
   // Registration — flip these once officially confirmed
   registration: {
     open: true,
-    fee: null as string | null, // e.g. 'INR 1,500' — null shows "To be announced"
-    deadline: null as string | null, // e.g. '10 January 2027'
+    fee: 'Delegates ₹2250 · CGC students ₹1950 · International Press ₹1950' as string | null,
+    deadline: '5 January 2027' as string | null,
     note: null as string | null,
   },
+}
+
+export const registrationLinks = {
+  committee: 'https://docs.google.com/forms/d/e/1FAIpQLSfyeiNiw_tjSM6EIDrAeGcDWnwbjx1bjOESH_BCGiTR31bTUQ/viewform',
+  press: 'https://docs.google.com/forms/d/e/1FAIpQLSe7y_s4G-NsbLvFM6H0Gh-F1XkCys9NwCDdm7kMGgwWvxrfYQ/viewform',
 }
 
 export const NAV = [

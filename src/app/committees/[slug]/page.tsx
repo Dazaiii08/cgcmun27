@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { ArrowLeft, ArrowRight, Download } from 'lucide-react'
 import SmartImage from '@/components/SmartImage'
+import EBCarousel from '@/components/EBCarousel'
 import Button from '@/components/Button'
 import { MaskText, Reveal } from '@/components/Reveal'
 import { COMMITTEES, getCommittee } from '@/data/committees'
@@ -57,8 +58,8 @@ export default async function CommitteePage({ params }: { params: Promise<{ slug
       </section>
       <section className="section">
         <div className="container-x">
-          <h2 className="text-3xl">Executive Board poster</h2>
-          <div className="mt-8 max-w-md"><Reveal><SmartImage asset={IMAGES.executiveBoard[c.slug]} className="rounded-xl shadow-[0_30px_60px_-34px_rgba(84,39,45,.7)]" sizes="(min-width:768px) 420px, 90vw" /></Reveal></div>
+          <h2 className="text-3xl">Meet the Executive Board</h2>
+          <EBCarousel members={c.eb} />
           <nav aria-label="Other committees" className="mt-16 grid gap-4 sm:grid-cols-2">
             <Link href={`/committees/${prev.slug}`} className="group flex min-h-[72px] items-center gap-4 rounded-xl border border-burgundy/20 p-5 transition-colors hover:border-burgundy"><ArrowLeft aria-hidden className="transition-transform group-hover:-translate-x-1" /><span><span className="eyebrow block">Previous</span><span className="font-serif text-xl">{prev.abbr}</span></span></Link>
             <Link href={`/committees/${next.slug}`} className="group flex min-h-[72px] items-center justify-end gap-4 rounded-xl border border-burgundy/20 p-5 text-right transition-colors hover:border-burgundy"><span><span className="eyebrow block">Next</span><span className="font-serif text-xl">{next.abbr}</span></span><ArrowRight aria-hidden className="transition-transform group-hover:translate-x-1" /></Link>

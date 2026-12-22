@@ -21,7 +21,7 @@ export default function Sponsors() {
               <ul className="mt-6 grid grid-cols-2 gap-5 sm:grid-cols-3 lg:grid-cols-4">
                 {cat.sponsors.map((s, i) => (
                   <li key={s.name}><Reveal delay={i * 0.06}>
-                    {(() => { const inner = <div className="grid aspect-[3/2] place-items-center rounded-xl border border-burgundy/20 bg-ivory p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-26px_rgba(84,39,45,.6)]"><img src={s.logo} alt={s.name} loading="lazy" className="max-h-full max-w-full object-contain" /></div>
+                    {(() => { const inner = <div className="relative aspect-[3/2] rounded-xl border border-burgundy/20 bg-white transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-[0_20px_40px_-26px_rgba(84,39,45,.6)]"><img src={s.logo} alt={s.name} loading="lazy" className="absolute inset-5 h-[calc(100%-2.5rem)] w-[calc(100%-2.5rem)] object-contain" /></div>
                       return s.url ? <a href={s.url} target="_blank" rel="noopener noreferrer" aria-label={s.name}>{inner}</a> : inner })()}
                   </Reveal></li>
                 ))}
@@ -35,7 +35,7 @@ export default function Sponsors() {
               <p className="eyebrow">Sponsorship enquiries</p>
               <h2 className="mx-auto mt-3 max-w-2xl text-[clamp(1.8rem,4vw,3rem)] text-ivory">Interested in partnering with the 10th Edition?</h2>
               <p className="mx-auto mt-4 max-w-xl text-parchment/90">Write to the organising team and we will get back to you.</p>
-              <div className="mt-8 flex justify-center"><Button href={`mailto:${SITE.contact.email}?subject=${subject}`} variant="gold" external className="!max-w-full !normal-case !tracking-normal break-all"><Mail size={16} className="shrink-0" aria-hidden /> {SITE.contact.email}</Button></div>
+              <div className="mt-8 flex justify-center"><Button href={`mailto:${SITE.contact.partnerEmail}?subject=${subject}`} variant="gold" external className="!max-w-full !normal-case !tracking-normal break-all"><Mail size={16} className="shrink-0" aria-hidden /> {SITE.contact.partnerEmail}</Button></div>
             </div>
           </Reveal>
         </div>

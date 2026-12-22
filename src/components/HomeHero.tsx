@@ -1,5 +1,6 @@
 'use client'
-import { motion, useReducedMotion } from 'motion/react'
+import { useRef } from 'react'
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import SmartImage from './SmartImage'
 import Button from './Button'
 import { Laurel } from './Ornaments'
@@ -39,8 +40,18 @@ const FACTS = [
  * - Everything is sized from the viewport HEIGHT as well as the width, so short laptop screens still fit.
  */
 export default function HomeHero() {
+  const reduce = useReducedMotion()
+  const ref = useRef<HTMLElement>(null)
+  // 0 at the top of the page, 1 once the hero has scrolled fully out of view.
+  const { scrollYProgress: p } = useScroll({ target: ref, offset: ['start start', 'end start'] })
+  const scale = useTransform(p, [0, 1], [1, reduce ? 1 : 0.85])
+  const radius = useTransform(p, [0, 1], [0, reduce ? 0 : 56])
+  const contentY = useTransform(p, [0, 1], [0, reduce ? 0 : -70])
+  const contentOpacity = useTransform(p, [0, 0.75], [1, reduce ? 1 : 0])
+  const leftX = useTransform(p, [0, 1], [0, reduce ? 0 : -140])
+  const rightX = useTransform(p, [0, 1], [0, reduce ? 0 : 140])
   return (
-    <section className="paper torn-bottom relative -mt-[var(--nav-h)] flex min-h-[100svh] flex-col justify-center overflow-hidden pb-24 pt-[calc(var(--nav-h)+.75rem)] sm:pb-20">
+    <motion.section ref={ref} style={{ scale, borderRadius: radius, transformOrigin: '50% 100%' }} className="paper torn-bottom relative -mt-[var(--nav-h)] flex min-h-[100svh] flex-col justify-center overflow-hidden pb-24 pt-[calc(var(--nav-h)+.75rem)] sm:pb-20">
       {/* Atmosphere */}
       <img src={IMAGES.textures.worldMap} alt="" aria-hidden className="pointer-events-none absolute left-1/2 top-[48%] w-[1500px] max-w-none -translate-x-1/2 -translate-y-1/2 opacity-[.15]" />
       <div aria-hidden className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(60% 55% at 50% 42%, rgba(255,250,238,.75), rgba(255,250,238,0) 70%)' }} />
@@ -51,16 +62,14 @@ export default function HomeHero() {
           <span key={p} className={`absolute ${p} h-2.5 w-2.5 -translate-x-1/2 -translate-y-1/2 rotate-45 bg-gold-deep/70 ${p.includes('right') ? 'translate-x-1/2' : ''} ${p.includes('bottom') ? 'translate-y-1/2' : ''}`} />
         ))}
       </div>
-
-      {/* Pinned posters (real committee artwork) */}
-      <ArcFloat className="absolute left-[3.5%] top-[17%] hidden lg:block" r={10} dur={20}><Poster asset={IMAGES.committees.unga} className="relative" rotate={-7} /></ArcFloat>
-      <ArcFloat className="absolute right-[3.5%] top-[21%] hidden lg:block" r={10} dur={24} phase={0.5}><Poster asset={IMAGES.committees.aippm} className="relative" rotate={6} /></ArcFloat>
-      {/* Laurels on tablets, where posters don't fit */}
+      {/* Pinned images (left and right) */}
+      <motion.div aria-hidden style={{ x: leftX }} className="pointer-events-none absolute inset-0 hidden lg:block"><ArcFloat className="absolute left-[3.5%] top-[17%]" r={10} dur={20}><Poster asset={IMAGES.promo.heroLeft} className="relative" rotate={-7} /></ArcFloat></motion.div>
+      <motion.div aria-hidden style={{ x: rightX }} className="pointer-events-none absolute inset-0 hidden lg:block"><ArcFloat className="absolute right-[3.5%] top-[21%]" r={10} dur={24} phase={0.5}><Poster asset={IMAGES.promo.heroRight} className="relative" rotate={6} /></ArcFloat></motion.div>
+      {/* Laurels on tablets, where images don't fit */}
       <ArcFloat className="pointer-events-none absolute -left-4 top-[26%] hidden h-52 text-burgundy/20 md:block lg:hidden" r={14}><Laurel className="h-full w-auto" /></ArcFloat>
       <ArcFloat className="pointer-events-none absolute -right-4 top-[26%] hidden h-52 text-burgundy/20 md:block lg:hidden" r={14} phase={0.5} dur={22}><Laurel className="h-full w-auto" flip /></ArcFloat>
-
       {/* Content */}
-      <div className="container-x relative flex flex-col items-center text-center">
+      <motion.div style={{ y: contentY, opacity: contentOpacity }} className="container-x relative flex flex-col items-center text-center">
         <motion.div initial={{ opacity: 0, scale: 0.94, y: 14 }} animate={{ opacity: 1, scale: 1, y: 0 }} transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
           style={{ width: 'min(78vw, 500px, 100svh)' }}>
           <SmartImage asset={IMAGES.branding.logoDark} priority fit="contain" sizes="(min-width:640px) 500px, 78vw" />
@@ -91,7 +100,7 @@ export default function HomeHero() {
             <Button href="/register" variant="ghost" className="max-sm:!hidden">Register as delegate</Button>
           </div>
         </Reveal>
-      </div>
+      </motion.div>
 
       {/* Verified facts strip + scroll cue */}
       <Reveal delay={1.3} className="absolute inset-x-0 bottom-9 hidden md:block">
@@ -105,6 +114,6 @@ export default function HomeHero() {
           ))}
         </div>
       </Reveal>
-    </section>
+    </motion.section>
   )
 }

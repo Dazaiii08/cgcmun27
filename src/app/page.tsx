@@ -13,9 +13,10 @@ import Button from '@/components/Button'
 import { Divider } from '@/components/Ornaments'
 import { MaskReveal, MaskText, Reveal } from '@/components/Reveal'
 import { COMMITTEES } from '@/data/committees'
-import { IMAGES } from '@/data/images'
+import { IMAGES, ebPoster } from '@/data/images'
 import { SITE } from '@/data/site'
 import { SPONSOR_CATEGORIES } from '@/data/sponsors'
+import SponsorMarquee from '@/components/SponsorMarquee'
 
 export default function Home() {
   const confirmedSponsors = SPONSOR_CATEGORIES.flatMap((c) => c.sponsors)
@@ -43,7 +44,7 @@ export default function Home() {
       {/* Before / After */}
       <section className="pb-16 sm:pb-24">
         <div className="container-x">
-          <Reveal className="mb-8 max-w-2xl"><p className="eyebrow">Two sides of the session</p><h2 className="mt-3 text-[clamp(1.8rem,4vw,3rem)]">From poster to proceedings. Drag to see both.</h2></Reveal>
+          <Reveal className="mb-8 max-w-2xl"><p className="eyebrow">Two sides of the session</p><h2 className="mt-3 text-[clamp(1.8rem,4vw,3rem)]">Where intellectuals meet. Drag to see both.</h2></Reveal>
           <MaskReveal><BeforeAfter /></MaskReveal>
         </div>
       </section>
@@ -92,11 +93,10 @@ export default function Home() {
       {/* D — Featured committees */}
       <section className="section overflow-hidden">
         <div className="container-x">
-          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
-            <div><Reveal><p className="eyebrow">Committees</p></Reveal><MaskText text="Six rooms. Six debates." className="mt-3 text-[clamp(2rem,4.6vw,3.6rem)]" /></div>
-            <Button href="/committees" variant="ghost">All committees</Button>
-          </div>
-          <RubberCarousel>
+                    <RubberCarousel
+            header={<><Reveal><p className="eyebrow">Committees</p></Reveal><MaskText text="Six rooms. Six debates." className="mt-3 text-[clamp(2rem,4.6vw,3.6rem)]" /></>}
+            action={<Button href="/committees" variant="ghost">All committees</Button>}
+          >
             {COMMITTEES.map((c) => <div key={c.slug} className="w-[min(78vw,320px)] shrink-0"><CommitteeCard c={c} /></div>)}
           </RubberCarousel>
           <p className="mt-4 text-xs font-semibold uppercase tracking-[.2em] text-brown/70">Drag to browse →</p>
@@ -123,7 +123,7 @@ export default function Home() {
 
       {/* F — Secretariat intro */}
       <section className="section paper overflow-hidden">
-        <div className="container-x grid items-center gap-12 lg:grid-cols-[1fr_1.1fr]">
+        <div className="container-x grid items-center gap-12 lg:grid-cols-[.75fr_1.5fr]">
           <div>
             <Reveal><p className="eyebrow">The team</p></Reveal>
             <MaskText text="The people in the chair." className="mt-3 text-[clamp(2rem,4.6vw,3.6rem)]" />
@@ -131,28 +131,30 @@ export default function Home() {
             <Reveal delay={0.3}><div className="mt-8"><Button href="/secretariat">Meet the team</Button></div></Reveal>
           </div>
           <MaskReveal from="left">
-            <div className="grid grid-cols-3 gap-3 sm:gap-5">
-              {(['unga', 'unhrc', 'aippm'] as const).map((k, i) => (
-                <div key={k} className={i === 1 ? 'mt-8' : ''}><SmartImage asset={IMAGES.executiveBoard[k]} className="rounded-xl shadow-[0_20px_40px_-24px_rgba(84,39,45,.7)]" sizes="(min-width:1024px) 20vw, 30vw" /></div>
+            <div className="grid grid-cols-3 gap-2 sm:gap-5 max-sm:-mx-3">
+                            {[
+                ebPoster('aippm-rahul-puri', 'Rahul Puri', 'Moderator'),
+                ebPoster('prayaas-zareen-naushad', 'Zareen Naushad', 'Deputy Moderator'),
+                ebPoster('unga-akshat-awasthi', 'Akshat Mohan Awasthi', 'Chairperson'),
+              ].map((a, i) => (
+                <div key={a.src} className={i === 1 ? 'mt-8' : ''}><SmartImage asset={a} className="rounded-xl shadow-[0_20px_40px_-24px_rgba(84,39,45,.7)]" sizes="(min-width:1024px) 20vw, 30vw" /></div>
               ))}
             </div>
           </MaskReveal>
         </div>
       </section>
 
-      {/* G — Sponsors */}
-      <section className="section">
+            {/* G — Sponsors */}
+      <section className="section overflow-hidden">
         <div className="container-x text-center">
           <Divider label="Sponsors & partners" />
-          {confirmedSponsors.length ? (
-            <ul className="mt-10 flex flex-wrap items-center justify-center gap-8">
-              {confirmedSponsors.map((s) => <li key={s.name}><img src={s.logo} alt={s.name} className="h-16 w-auto" loading="lazy" /></li>)}
-            </ul>
-          ) : (
-            <Reveal><p className="mx-auto mt-10 max-w-xl font-serif text-2xl italic text-wine">Our partners will be announced here.</p></Reveal>
-          )}
-          <div className="mt-8"><Button href="/sponsors" variant="ghost">Partner with us</Button></div>
         </div>
+        {confirmedSponsors.length ? (
+          <div className="mt-10"><SponsorMarquee sponsors={confirmedSponsors} /></div>
+        ) : (
+          <div className="container-x text-center"><Reveal><p className="mx-auto mt-10 max-w-xl font-serif text-2xl italic text-wine">Our partners will be announced here.</p></Reveal></div>
+        )}
+        <div className="container-x mt-8 text-center"><Button href="/sponsors" variant="ghost">Partner with us</Button></div>
       </section>
 
       {/* H — Registration CTA */}

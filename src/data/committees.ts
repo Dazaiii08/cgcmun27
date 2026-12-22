@@ -1,6 +1,7 @@
-import type { CommitteeSlug } from './images'
+import { ebPoster, type CommitteeSlug, type ImageAsset } from './images'
 
-export type EBMember = { name: string; role: string }
+export type EBMember = { name: string; role: string; poster: ImageAsset }
+const m = (file: string, name: string, role: string): EBMember => ({ name, role, poster: ebPoster(file, name, role) })
 export type Committee = {
   slug: CommitteeSlug
   abbr: string
@@ -23,10 +24,10 @@ export const COMMITTEES: Committee[] = [
     agenda: 'Reforming the UNSC Veto and Membership Structure to Ensure Equitable Representation and Effective Collective Security',
     blurb: 'Delegates deliberate on reform of the Security Council’s veto and membership structure.',
     eb: [
-      { name: 'Akshat Mohan Awasthi', role: 'Chairperson' },
-      { name: 'Vardhan Kohli', role: 'Vice Chairperson' },
-      { name: 'Ishita Huria', role: 'Substantive Director' },
-      { name: 'Aarna', role: 'Rapporteur' },
+      m('unga-akshat-awasthi', 'Akshat Mohan Awasthi', 'Chairperson'),
+      m('unga-vardhan-kohli', 'Vardhan Kohli', 'Vice Chairperson'),
+      m('unga-ishita-huria', 'Ishita Huria', 'Substantive Director'),
+      m('unga-aarna', 'Aarna', 'Rapporteur'),
     ], backgroundGuide: null,
   },
   {
@@ -35,10 +36,10 @@ export const COMMITTEES: Committee[] = [
     agenda: 'Addressing the Rise of Xenophobia and Islamophobia while Protecting Cultural Identity and Social Cohesion in Host Societies',
     blurb: 'A human-rights debate on xenophobia, Islamophobia and social cohesion in host societies.',
     eb: [
-      { name: 'Imran Ahmed Ali', role: 'President' },
-      { name: 'Krishna Thakur', role: 'Vice President' },
-      { name: 'Kanish Kanwar', role: 'Director' },
-      { name: 'Suhirdveer Kaur', role: 'Director' },
+      m('unhrc-imran-ahmad-ali', 'Imran Ahmed Ali', 'President'),
+      m('unhrc-krishna-thakur', 'Krishna Thakur', 'Vice President'),
+      m('unhrc-kanish-kanwar', 'Kanish Kanwar', 'Director'),
+      m('unhrc-suhirdveer-kaur', 'Suhirdveer Kaur', 'Director'),
     ], backgroundGuide: null,
   },
   {
@@ -47,10 +48,10 @@ export const COMMITTEES: Committee[] = [
     agenda: 'Deliberation on Educational Reforms, Gender and Sexual Rights, and Social Media Regulations in the context of Generation Z',
     blurb: 'A national political forum on education, gender and sexual rights, and social media regulation.',
     eb: [
-      { name: 'Rahul Puri', role: 'Moderator' },
-      { name: 'Ritwik Mehta', role: 'Deputy Moderator' },
-      { name: 'Arzoo Sahni', role: 'Director' },
-      { name: 'Kashish Nanda', role: 'Director' },
+      m('aippm-rahul-puri', 'Rahul Puri', 'Moderator'),
+      m('aippm-ritwik-mehta', 'Ritwik Mehta', 'Deputy Moderator'),
+      m('aippm-arzoo-sahni', 'Arzoo Sahni', 'Director'),
+      m('aippm-kashish-nanda', 'Kashish Nanda', 'Director'),
     ], backgroundGuide: null,
   },
   {
@@ -59,10 +60,10 @@ export const COMMITTEES: Committee[] = [
     agenda: 'Addressing Gender-Based Discrimination and the Impact of Religious Restrictions on Women’s Fundamental Rights',
     blurb: 'Delegates address gender-based discrimination and religious restrictions on women’s rights.',
     eb: [
-      { name: 'Aniket Basu', role: 'Chairperson' },
-      { name: 'Maheen Faisal', role: 'Co-Chairperson' },
-      { name: 'Kamakshi Goyal', role: 'Director' },
-      { name: 'Yashika Sharma', role: 'Director' },
+      m('uncsw-aniket-basu', 'Aniket Basu', 'Chairperson'),
+      m('uncsw-maaheen-faisal', 'Maaheen Faisal', 'Co-Chairperson'),
+      m('uncsw-kamakshi-goyal', 'Kamakshi Goyal', 'Director'),
+      m('uncsw-yashika-sharma', 'Yashika Sharma', 'Director'),
     ], backgroundGuide: null,
   },
   {
@@ -71,10 +72,10 @@ export const COMMITTEES: Committee[] = [
     agenda: 'Viksit Bharat 2047: Building an Inclusive and Accessible Nation – Mainstreaming Specially-Abled Students in India’s Journey Towards a Developed Nation',
     blurb: 'A committee on mainstreaming specially-abled students in India’s journey to 2047.',
     eb: [
-      { name: 'Daksh Malhotra', role: 'Moderator' },
-      { name: 'Piyush Sharma', role: 'Moderator' },
-      { name: 'Zareen Naushad', role: 'Deputy Moderator' },
-      { name: 'Nikhil Nair', role: 'Deputy Moderator' },
+      m('prayaas-daksh-malhotra', 'Daksh Malhotra', 'Moderator'),
+      m('prayaas-piyush-sharma', 'Piyush Sharma', 'Moderator'),
+      m('prayaas-zareen-naushad', 'Zareen Naushad', 'Deputy Moderator'),
+      m('prayaas-nikhil-nair', 'Nikhil Nair', 'Deputy Moderator'),
     ], backgroundGuide: null,
   },
   {
@@ -83,10 +84,10 @@ export const COMMITTEES: Committee[] = [
     agenda: 'Photographer · Reporter',
     blurb: 'The conference’s press corps: photographers and reporters covering the sessions.',
     eb: [
-      { name: 'Sriyansh Mohanty', role: 'Editor-in-Chief' },
-      { name: 'Vihan Saraswat', role: 'Head of Photography' },
-      { name: 'Puneet Thakral', role: 'Head of Videography' },
-      { name: 'Varinda Khanna', role: 'Editor' },
+      m('international-press-sriyansh-mohanty', 'Sriyansh Mohanty', 'Head of Journalism'),
+      m('international-press-vihan-saraswat', 'Vihan Saraswat', 'Head of Photography'),
+      m('international-press-puneet-thakral', 'Puneet Thakral', 'Head of Videography'),
+      m('international-press-varinda-khanna', 'Varinda Khanna', 'Editor'),
     ], backgroundGuide: null,
   },
 ]

@@ -11,7 +11,7 @@ import { SITE } from '@/data/site'
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? 'http://localhost:3000'),
   title: { default: `${SITE.name} — ${SITE.edition}`, template: `%s · ${SITE.short}` },
-  description: `${SITE.name}, the ${SITE.edition} of CGC International MUN. ${SITE.dates}, ${SITE.venue}. A decade of dialogue. A future shaped together.`,
+  description: `${SITE.name}, the ${SITE.edition} of CGC International MUN. ${SITE.dates}, ${SITE.venue}. A Decade of Dialogue. A future shaped together.`,
   openGraph: {
     title: `${SITE.name} — ${SITE.edition}`,
     description: `${SITE.dates} · ${SITE.venue}. The world is in session.`,

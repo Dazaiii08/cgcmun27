@@ -23,7 +23,7 @@ export default function Footer() {
           <div className="w-[260px] max-w-full rounded-lg bg-wine-deep/60 p-3 ring-1 ring-gold/20">
             <SmartImage asset={IMAGES.branding.logoLight} sizes="260px" fit="contain" />
           </div>
-          <p className="mt-6 max-w-sm font-serif text-2xl italic text-parchment">A decade of dialogue. A future shaped together.</p>
+          <p className="mt-6 max-w-sm font-serif text-2xl italic text-parchment">A Decade of Dialogue. A future shaped together.</p>
           <p className="mt-4 flex items-start gap-2 text-sm text-parchment/80"><CalendarDays size={16} className="mt-1 shrink-0 text-gold" aria-hidden />{SITE.dates}</p>
           <p className="mt-1 flex items-start gap-2 text-sm text-parchment/80"><MapPin size={16} className="mt-1 shrink-0 text-gold" aria-hidden />{SITE.venue}</p>
         </div>
@@ -31,7 +31,7 @@ export default function Footer() {
         <nav aria-label="Footer">
           <h2 className="eyebrow !font-sans mb-4">Explore</h2>
           <ul className="grid grid-cols-2 gap-x-6 gap-y-1 lg:grid-cols-1">
-            {[...NAV.filter((n) => n.href !== '/'), { href: '/register', label: 'Register' }].map((n) => (
+            {[...NAV.filter((n) => n.href !== '/'), { href: '/secretariat', label: 'Secretariat' }, { href: '/register', label: 'Register' }].map((n) => (
               <li key={n.href}><Link className="inline-block min-h-[40px] py-2 text-parchment/90 underline-offset-4 hover:text-gold hover:underline" href={n.href}>{n.label}</Link></li>
             ))}
           </ul>

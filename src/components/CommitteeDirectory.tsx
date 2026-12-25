@@ -6,7 +6,7 @@ import CommitteeCard from './CommitteeCard'
 import Toggle from './Toggle'
 import { COMMITTEES } from '@/data/committees'
 
-const FILTERS = ['All', 'International', 'National', 'Media'] as const
+const FILTERS = ['All', 'International', 'National', 'Media', 'Special'] as const
 
 export default function CommitteeDirectory() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('All')
@@ -40,8 +40,8 @@ export default function CommitteeDirectory() {
       <motion.ul layout className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
         <AnimatePresence mode="popLayout">
           {list.map((c) => (
-            <motion.li key={c.slug} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
-              <CommitteeCard c={c} showAgenda={agendas} />
+            <motion.li key={c.slug} className={c.howToJoin ? 'sm:col-span-2 lg:col-span-3' : ''} layout initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.96 }} transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}>
+              <CommitteeCard c={c} showAgenda={agendas} wide={!!c.howToJoin} />
             </motion.li>
           ))}
         </AnimatePresence>

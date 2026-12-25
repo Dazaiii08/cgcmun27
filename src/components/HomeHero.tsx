@@ -63,8 +63,8 @@ export default function HomeHero() {
         ))}
       </div>
       {/* Pinned images (left and right) */}
-      <motion.div aria-hidden style={{ x: leftX }} className="pointer-events-none absolute inset-0 hidden lg:block"><ArcFloat className="absolute left-[3.5%] top-[17%]" r={10} dur={20}><Poster asset={IMAGES.promo.heroLeft} className="relative" rotate={-7} /></ArcFloat></motion.div>
-      <motion.div aria-hidden style={{ x: rightX }} className="pointer-events-none absolute inset-0 hidden lg:block"><ArcFloat className="absolute right-[3.5%] top-[21%]" r={10} dur={24} phase={0.5}><Poster asset={IMAGES.promo.heroRight} className="relative" rotate={6} /></ArcFloat></motion.div>
+      <motion.div aria-hidden style={{ x: leftX }} className="pointer-events-none absolute inset-0 hidden lg:block"><ArcFloat className="absolute left-[3.5%] top-[16%]" r={10} dur={20}><Poster asset={IMAGES.promo.heroLeft} className="relative" rotate={-7} /></ArcFloat></motion.div>
+      <motion.div aria-hidden style={{ x: rightX }} className="pointer-events-none absolute inset-0 hidden lg:block"><ArcFloat className="absolute right-[3.5%] top-[17%]" r={10} dur={24} phase={0.5}><Poster asset={IMAGES.promo.heroRight} className="relative" rotate={6} /></ArcFloat></motion.div>
       {/* Laurels on tablets, where images don't fit */}
       <ArcFloat className="pointer-events-none absolute -left-4 top-[26%] hidden h-52 text-burgundy/20 md:block lg:hidden" r={14}><Laurel className="h-full w-auto" /></ArcFloat>
       <ArcFloat className="pointer-events-none absolute -right-4 top-[26%] hidden h-52 text-burgundy/20 md:block lg:hidden" r={14} phase={0.5} dur={22}><Laurel className="h-full w-auto" flip /></ArcFloat>
@@ -83,10 +83,10 @@ export default function HomeHero() {
           </div>
         </Reveal>
 
-        <MaskText as="h1" text="THE WORLD IS IN SESSION." delay={0.35}
+        <MaskText as="h1" text="North India's Finest MUN." delay={0.35}
           className="mt-[clamp(.5rem,1.6svh,1rem)] max-w-[15ch] text-[clamp(2.3rem,min(8.2vw,9.5svh),6.4rem)] font-semibold uppercase leading-[.94] text-burgundy sm:max-w-none" />
 
-        <Reveal delay={0.8}><p className="mt-[clamp(.6rem,2svh,1.25rem)] font-serif text-[clamp(1.05rem,min(2.4vw,3.2svh),1.7rem)] italic text-wine">A decade of dialogue. A future shaped together.</p></Reveal>
+        <Reveal delay={0.8}><p className="mt-[clamp(.6rem,2svh,1.25rem)] font-serif text-[clamp(1.05rem,min(2.4vw,3.2svh),1.7rem)] italic text-wine">A Decade of Dialogue. A future shaped together.</p></Reveal>
 
         <Reveal delay={0.95}>
           <p className="mt-[clamp(.75rem,2.4svh,1.5rem)] flex flex-wrap items-center justify-center gap-x-5 gap-y-1 text-[.8rem] font-semibold uppercase tracking-[.2em] text-wine sm:text-sm">

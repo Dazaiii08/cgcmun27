@@ -26,7 +26,7 @@ const STEPS = [
 
 export default function Register() {
   const r = SITE.registration
-  const rooms = COMMITTEES.filter((c) => c.slug !== 'international-press')
+  const rooms = COMMITTEES.filter((c) => c.slug !== 'international-press' && c.slug !== 'secretary-general')
   return (
     <>
       <PageHero dark eyebrow="Registration" title="Take your seat." />

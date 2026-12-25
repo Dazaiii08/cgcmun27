@@ -14,6 +14,7 @@ export type Committee = {
   eb: EBMember[]
   /** Add background guide URL (e.g. '/downloads/unga-guide.pdf') when available. */
   backgroundGuide: string | null
+  howToJoin?: string
 }
 
 // All names, titles and agendas below are transcribed from the official CGC MUN 2027 posters.
@@ -89,6 +90,14 @@ export const COMMITTEES: Committee[] = [
       m('international-press-puneet-thakral', 'Puneet Thakral', 'Head of Videography'),
       m('international-press-varinda-khanna', 'Varinda Khanna', 'Editor'),
     ], backgroundGuide: null,
+  },
+  {
+    slug: 'secretary-general', abbr: 'SGC', name: 'Secretary General Committee', tag: 'Special',
+    agendaLabel: 'Agenda',
+        agenda: 'Classified, to be revealed on the day of conference.',
+    blurb: 'A special committee of handpicked delegates with extensive MUN experience.',
+    howToJoin: 'There is no separate registration for this committee. It is for delegates with extensive MUN experience. Participate in any of UNCSW, UNGA, AIPPM or UNHRC, and the organising team will handpick delegates for the Secretary General Committee based on their MUN experience.',
+    eb: [], backgroundGuide: null,
   },
 ]
 

@@ -47,7 +47,7 @@ function LayerArt({ id }: { id: string }) {
           <circle cx="100" cy="100" r="46" fill="#742C30" stroke="#C6A66B" strokeWidth="3" />
           <circle cx="100" cy="100" r="40" fill="none" stroke="#C6A66B" strokeWidth=".8" />
           <text x="100" y="118" textAnchor="middle" fontFamily="Playfair Display Variable, Georgia, serif" fontSize="52" fontWeight="600" fill="#E8DDC4">X</text>
-          <text fontSize="9.5" letterSpacing="3.2" fill="#54272D" fontWeight="700" fontFamily="DM Sans Variable, sans-serif"><textPath href="#ring" startOffset="2%">A DECADE OF DIALOGUE · TENTH EDITION · A DECADE OF DIALOGUE ·</textPath></text>
+          <text fontSize="9.5" letterSpacing="3.2" fill="#54272D" fontWeight="700" fontFamily="DM Sans Variable, sans-serif"><textPath href="#ring" startOffset="2%">A Decade OF Dialogue · TENTH EDITION · A Decade OF Dialogue ·</textPath></text>
         </svg>
       )
     default:

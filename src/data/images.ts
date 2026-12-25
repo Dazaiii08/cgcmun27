@@ -41,6 +41,12 @@ export const IMAGES = {
     'international-press': img('/images/committees/international-press.jpg', 'International Press committee poster', 1016, 1350, 'International Press'),
     uncsw: img('/images/committees/uncsw.jpg', 'UNCSW committee poster', 1016, 1350, 'UNCSW'),
     prayaas: img('/images/committees/prayaas.jpg', 'PRAYAAS committee poster', 1016, 1350, 'PRAYAAS'),
+    'secretary-general': img('/images/committees/secretary-general.jpg', 'Secretary General Committee poster', 1016, 1350, 'Secretary General Committee'),
+  },
+    awards: {
+    committees: img('/images/awards/committee-awards.jpg', 'UN and Indian Committees awards', 1016, 1350, 'UN & Indian Committees awards'),
+    press: img('/images/awards/international-press-awards.jpg', 'International Press awards', 1016, 1350, 'International Press awards'),
+    delegation: img('/images/awards/best-delegation.jpg', 'Best Delegation Award: trophy and certificate', 1016, 1350, 'Best Delegation Award'),
   },
   executiveBoard: {
     unga: img('/images/executive-board/unga-eb.jpg', 'UNGA Executive Board poster', 1080, 1350, 'UNGA Executive Board'),
@@ -54,7 +60,7 @@ export const IMAGES = {
   promo: {
     eventPoster: img('/images/event-poster.jpg', 'CGC International MUN 10th Edition, 30-31 January 2027: committees, cash awards and registration fees', 1200, 1700, 'CGC MUN 2027 poster'),
     sliderPhoto: img('/images/gallery/slider-poster.JPG', 'The CGC International MUN 10th Edition logo printed on a card', 1536, 1024, 'CGC MUN card'),
-    heroLeft: img('/images/gallery/hero-left.jpg', 'CGC International MUN 10th Edition', 1080, 1350, 'Hero left'),
+    heroLeft: img('/images/gallery/hero-left.jpeg', 'CGC International MUN 10th Edition', 1080, 1350, 'Hero left'),
     heroRight: img('/images/gallery/hero-right.jpg', 'CGC International MUN 10th Edition', 1080, 1350, 'Hero right'),
   },
   /** Social evening posters (30 January 2027). */

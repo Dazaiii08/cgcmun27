@@ -37,19 +37,25 @@ export default async function CommitteePage({ params }: { params: Promise<{ slug
                 <div className="mt-8 border-l-2 border-burgundy pl-5"><p className="eyebrow">{c.agendaLabel}</p><p className="mt-2 font-serif text-2xl leading-snug text-wine">{c.agenda}</p></div>
               </Reveal>
 
+              {c.howToJoin && (
+                <Reveal delay={0.18}><div className="mt-8 rounded-2xl border border-gold-deep/40 bg-gold/10 p-5"><p className="eyebrow">How to take part</p><p className="mt-2 text-brown">{c.howToJoin}</p></div></Reveal>
+              )}
+
+              {c.eb.length > 0 && (
               <Reveal delay={0.2}>
                 <h2 className="mt-12 text-3xl">Executive Board</h2>
                 <ul className="mt-4 divide-y divide-burgundy/15 border-y border-burgundy/15">
                   {c.eb.map((m) => <li key={m.name} className="flex items-baseline justify-between gap-4 py-3"><span className="font-serif text-xl">{m.name}</span><span className="text-sm font-semibold uppercase tracking-[.12em] text-terracotta">{m.role}</span></li>)}
                 </ul>
               </Reveal>
+              )}
 
               <Reveal delay={0.25}>
                 <div className="mt-8 flex flex-wrap items-center gap-3">
                   {c.backgroundGuide
                     ? <Button href={c.backgroundGuide} external><Download size={16} aria-hidden /> Background guide</Button>
-                    : <p className="rounded-full border border-dashed border-burgundy/40 px-5 py-3 text-sm text-brown">Background guide: to be announced</p>}
-                  <Button href="/register" variant="ghost">Register for {c.abbr}</Button>
+                    : c.howToJoin ? null : <p className="rounded-full border border-dashed border-burgundy/40 px-5 py-3 text-sm text-brown">Background guide: to be announced</p>}
+                  <Button href="/register" variant="ghost">{c.howToJoin ? 'Register for a committee' : `Register for ${c.abbr}`}</Button>
                 </div>
               </Reveal>
             </div>
@@ -58,8 +64,8 @@ export default async function CommitteePage({ params }: { params: Promise<{ slug
       </section>
       <section className="section">
         <div className="container-x">
-          <h2 className="text-3xl">Meet the Executive Board</h2>
-          <EBCarousel members={c.eb} />
+          {c.eb.length > 0 && <><h2 className="text-3xl">Meet the Executive Board</h2>
+          <EBCarousel members={c.eb} /></>}
           <nav aria-label="Other committees" className="mt-16 grid gap-4 sm:grid-cols-2">
             <Link href={`/committees/${prev.slug}`} className="group flex min-h-[72px] items-center gap-4 rounded-xl border border-burgundy/20 p-5 transition-colors hover:border-burgundy"><ArrowLeft aria-hidden className="transition-transform group-hover:-translate-x-1" /><span><span className="eyebrow block">Previous</span><span className="font-serif text-xl">{prev.abbr}</span></span></Link>
             <Link href={`/committees/${next.slug}`} className="group flex min-h-[72px] items-center justify-end gap-4 rounded-xl border border-burgundy/20 p-5 text-right transition-colors hover:border-burgundy"><span><span className="eyebrow block">Next</span><span className="font-serif text-xl">{next.abbr}</span></span><ArrowRight aria-hidden className="transition-transform group-hover:translate-x-1" /></Link>

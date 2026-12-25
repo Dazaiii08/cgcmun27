@@ -21,7 +21,7 @@ export const HUB: HubSection[] = [
     { q: 'What is the Campus Ambassador programme?', a: 'Bring 5 or more delegates from your institution to receive a certificate, and 15 or more to receive a trophy.' },
   ]},
   { id: 'guidelines', title: 'Delegate guidelines', items: [
-    { q: 'What is the dress code?', a: 'Day 1 (30 January): formals. Day 2 (31 January): traditional wear.' },
+    { q: 'What is the dress code?', a: 'Day 1 (30 January): Western Formals. Day 2 (31 January): Traditional Wear.' },
     { q: 'Conduct and rules of procedure', a: TBA, pending: true },
     { q: 'Position papers', a: SOON, pending: true },
   ]},

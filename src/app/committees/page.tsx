@@ -5,7 +5,7 @@ export const metadata: Metadata = { title: 'Committees', description: 'UNGA, UNH
 export default function Committees() {
   return (
     <>
-      <PageHero eyebrow="Committees" title="Choose your chamber." lead="Six committees, each with its own agenda and Executive Board. Select one to see its agenda and the people chairing it." />
+      <PageHero eyebrow="Committees" title="Choose your chamber." lead="Seven committees, including the special Secretary General Committee. Select one to see its agenda and the people chairing it." />
       <section className="section !pt-12"><div className="container-x"><CommitteeDirectory /></div></section>
     </>
   )

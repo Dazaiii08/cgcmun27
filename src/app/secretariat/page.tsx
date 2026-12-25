@@ -36,11 +36,11 @@ export default function Secretariat() {
         <div className="container-x">
           <h2 className="text-[clamp(1.8rem,4vw,3rem)]">Executive Boards</h2>
           <div className="mt-10 grid gap-10 md:grid-cols-2 xl:grid-cols-3">
-            {COMMITTEES.map((c, i) => (
+            {COMMITTEES.filter((c) => c.eb.length > 0).map((c, i) => (
               <Reveal key={c.slug} delay={(i % 3) * 0.08}>
                 <TiltCard className="rounded-2xl">
                   <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-burgundy/20 bg-ivory">
-                    <Link href={`/committees/${c.slug}`} aria-label={`${c.abbr} committee page`}><SmartImage asset={IMAGES.executiveBoard[c.slug]} sizes="(min-width:1280px) 30vw, (min-width:768px) 45vw, 90vw" /></Link>
+                    <Link href={`/committees/${c.slug}`} aria-label={`${c.abbr} committee page`}><SmartImage asset={IMAGES.executiveBoard[c.slug as keyof typeof IMAGES.executiveBoard]} sizes="(min-width:1280px) 30vw, (min-width:768px) 45vw, 90vw" /></Link>
                     <div className="p-5">
                       <h3 className="text-2xl">{c.abbr} <span className="text-base font-sans font-semibold uppercase tracking-[.12em] text-terracotta">Executive Board</span></h3>
                       <ul className="mt-3 divide-y divide-burgundy/10 text-sm">

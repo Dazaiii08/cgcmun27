@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 type Evening = { id: string; name: string; tagline?: string; blurb: string; image: ImageAsset; time?: string }
 
 /** EDIT HERE. Only the first evening shows a start time; the night begins at 17:30. */
-const NIGHT = { date: '30 January 2027', start: '17:30', dress: 'Formals' }
+const NIGHT = { date: '30 January 2027', start: '17:30', dress: 'Western Formals' }
 
 const EVENINGS: Evening[] = [
   { id: 'golden-rendezvous', name: 'The Golden Rendezvous', tagline: 'The social evening of CGC MUN’27', blurb: 'The night opens here. Leave the committee rooms behind and meet your fellow delegates in a different setting.', image: IMAGES.socials.goldenRendezvous, time: `Begins ${NIGHT.start}` },

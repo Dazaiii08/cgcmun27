@@ -17,19 +17,20 @@ import { IMAGES, ebPoster } from '@/data/images'
 import { SITE } from '@/data/site'
 import { SPONSOR_CATEGORIES } from '@/data/sponsors'
 import SponsorMarquee from '@/components/SponsorMarquee'
+import CashSpotlight from '@/components/CashSpotlight'
 
 export default function Home() {
   const confirmedSponsors = SPONSOR_CATEGORIES.flatMap((c) => c.sponsors)
   return (
     <>
       <HomeHero />
-
+      <CashSpotlight />
       {/* A — Introduction */}
       <section className="section">
         <div className="container-x grid gap-12 lg:grid-cols-[.9fr_1.1fr] lg:items-center">
           <div>
             <Reveal><p className="eyebrow">The conference</p></Reveal>
-            <MaskText text="Where intellectuals meet." className="mt-3 text-[clamp(2.2rem,5vw,4rem)]" />
+            <MaskText text="Where Intellectuals Meet." className="mt-3 text-[clamp(2.2rem,5vw,4rem)]" />
           </div>
           <Reveal delay={0.15}>
             <p className="text-lg text-brown">
@@ -44,7 +45,7 @@ export default function Home() {
       {/* Before / After */}
       <section className="pb-16 sm:pb-24">
         <div className="container-x">
-          <Reveal className="mb-8 max-w-2xl"><p className="eyebrow">Two sides of the session</p><h2 className="mt-3 text-[clamp(1.8rem,4vw,3rem)]">Where intellectuals meet. Drag to see both.</h2></Reveal>
+          <Reveal className="mb-8 max-w-2xl"><p className="eyebrow">Two sides of the session</p><h2 className="mt-3 text-[clamp(1.8rem,4vw,3rem)]">Where Intellectuals Meet. Drag to see both.</h2></Reveal>
           <MaskReveal><BeforeAfter /></MaskReveal>
         </div>
       </section>
@@ -55,7 +56,7 @@ export default function Home() {
         <div className="container-x relative grid items-center gap-12 lg:grid-cols-2">
           <div>
             <Reveal><p className="eyebrow">The 10th Edition</p></Reveal>
-            <MaskText text="A decade of dialogue." className="mt-3 text-[clamp(2.4rem,6vw,5rem)] text-ivory" />
+            <MaskText text="A Decade of Dialogue." className="mt-3 text-[clamp(2.4rem,6vw,5rem)] text-ivory" />
             <Reveal delay={0.2}><p className="mt-6 max-w-lg text-lg text-parchment/90">CGC International MUN reaches its tenth edition in 2027. This milestone is the heart of the conference&rsquo;s identity this year, carried through every committee, poster and session.</p></Reveal>
             <Reveal delay={0.3}><div className="mt-8 w-[min(100%,380px)] rounded-xl bg-wine-deep/70 p-4 ring-1 ring-gold/25"><SmartImage asset={IMAGES.branding.logoLight} fit="contain" sizes="380px" /></div></Reveal>
           </div>
@@ -70,7 +71,7 @@ export default function Home() {
           <dl className="mt-14 grid gap-12 text-center sm:grid-cols-3">
             {[
               { v: 10, s: 'th', l: 'Edition' },
-              { v: 500, s: '', p: '~', l: 'Expected delegates (approximately)' },
+              { v: 500, s: '', p: '~', l: 'Expected delegates' },
               { v: 2, s: '', l: 'Conference days' },
             ].map((s) => (
               <div key={s.l}>
@@ -85,7 +86,7 @@ export default function Home() {
       {/* Exploded view */}
       <section className="section paper overflow-hidden">
         <div className="container-x">
-          <Reveal className="mb-10 max-w-2xl"><p className="eyebrow">Anatomy of the identity</p><h2 className="mt-3 text-[clamp(2rem,4.6vw,3.6rem)]">Pull the tenth edition apart.</h2></Reveal>
+          <Reveal className="mb-10 max-w-2xl"><p className="eyebrow">Anatomy of the identity</p><h2 className="mt-3 text-[clamp(2rem,4.6vw,3.6rem)]">Pull the Tenth Edition apart.</h2></Reveal>
           <ExplodedView />
         </div>
       </section>
@@ -94,7 +95,7 @@ export default function Home() {
       <section className="section overflow-hidden">
         <div className="container-x">
                     <RubberCarousel
-            header={<><Reveal><p className="eyebrow">Committees</p></Reveal><MaskText text="Six rooms. Six debates." className="mt-3 text-[clamp(2rem,4.6vw,3.6rem)]" /></>}
+            header={<><Reveal><p className="eyebrow">Committees</p></Reveal><MaskText text="Seven Rooms. Seven Debates." className="mt-3 text-[clamp(2rem,4.6vw,3.6rem)]" /></>}
             action={<Button href="/committees" variant="ghost">All committees</Button>}
           >
             {COMMITTEES.map((c) => <div key={c.slug} className="w-[min(78vw,320px)] shrink-0"><CommitteeCard c={c} /></div>)}
@@ -102,6 +103,7 @@ export default function Home() {
           <p className="mt-4 text-xs font-semibold uppercase tracking-[.2em] text-brown/70">Drag to browse →</p>
         </div>
       </section>
+
 
       {/* E — Experience (spotlight) */}
       <section className="section">

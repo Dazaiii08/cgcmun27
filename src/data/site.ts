@@ -25,7 +25,7 @@ export const SITE = {
   registration: {
     open: true,
     fee: 'Delegates ₹2250 · CGC students ₹1950 · International Press ₹1950' as string | null,
-    deadline: '5 January 2027' as string | null,
+    deadline: 'Follow our Instagram for updates' as string | null,
     note: null as string | null,
   },
 }
@@ -39,8 +39,8 @@ export const NAV = [
   { href: '/', label: 'Home' },
   { href: '/about', label: 'About' },
   { href: '/committees', label: 'Committees' },
-  { href: '/evenings', label: 'Evenings' },
-  { href: '/secretariat', label: 'Secretariat' },
+  { href: '/cash-awards', label: 'Cash Awards' },
+  { href: '/evenings', label: 'Prom' },
   { href: '/sponsors', label: 'Partners' },
   { href: '/delegate-hub', label: 'Delegate Hub' },
 ]

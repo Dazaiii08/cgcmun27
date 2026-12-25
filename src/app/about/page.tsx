@@ -13,7 +13,7 @@ const blocks = [
   { t: 'Mission', d: 'To give delegates from India and abroad a serious, well-run forum to debate, negotiate and collaborate on international questions.' },
 ]
 const expect = [
-  ['Committees with real agendas', 'Six committees, each with its own agenda and Executive Board.'],
+  ['Committees with real agendas', 'Seven committees, each with its own agenda, plus a special Secretary General Committee..'],
   ['Structured debate', 'Formal Model UN proceedings, guided by each committee’s chair.'],
   ['Two days, one community', `${SITE.dates} at ${SITE.venueShort}, with approximately ${SITE.expectedDelegates} delegates.`],
 ]
@@ -25,7 +25,7 @@ export default function About() {
         <div className="container-x grid items-center gap-12 lg:grid-cols-2">
           <MaskReveal from="left"><div className="mx-auto max-w-md"><a href={IMAGES.promo.eventPoster.src} target="_blank" rel="noopener noreferrer" aria-label="Open the event poster full size" className="block"><SmartImage asset={IMAGES.promo.eventPoster} className="rounded-xl shadow-[0_30px_60px_-30px_rgba(84,39,45,.7)]" sizes="(min-width:768px) 448px, 90vw" /></a></div></MaskReveal>
           <div>
-            <Reveal><p className="eyebrow">The 10th Edition</p><h2 className="mt-3 text-[clamp(2rem,4.4vw,3.4rem)]">Ten editions. A decade of dialogue.</h2></Reveal>
+            <Reveal><p className="eyebrow">The 10th Edition</p><h2 className="mt-3 text-[clamp(2rem,4.4vw,3.4rem)]">Ten editions. A Decade of Dialogue.</h2></Reveal>
             <Reveal delay={0.1}><p className="mt-5 text-lg text-brown">The tenth edition is a milestone for CGC International MUN. It is marked across the conference by dedicated 10th Edition branding and a theme of global diplomacy, dialogue, international collaboration and diverse perspectives.</p></Reveal>
             <div className="mt-8 grid gap-6 sm:grid-cols-2">
               {blocks.map((b, i) => <Reveal key={b.t} delay={0.15 + i * 0.1}><h3 className="text-2xl text-burgundy">{b.t}</h3><p className="mt-2 text-brown">{b.d}</p></Reveal>)}

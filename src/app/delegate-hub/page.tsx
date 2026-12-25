@@ -8,7 +8,7 @@ export const metadata: Metadata = { title: 'Delegate Hub', description: 'Delegat
 export default function DelegateHub() {
   return (
     <>
-      <PageHero eyebrow="Delegate Hub" title="Everything a Delegate needs." lead="Answers and resources for CGC International MUN 2027. Anything not yet confirmed is marked TBA." />
+      <PageHero eyebrow="Delegate Hub" title="Everything a Delegate needs." lead="Your guide to navigating CGC International MUN 2027 starts here. For any queries, clarifications, or additional information, our organising team is available through the email address and contact numbers listed below." />
       <section className="section !pt-12">
         <div className="container-x grid gap-12 lg:grid-cols-[220px_1fr]">
           <nav aria-label="Hub sections" className="hidden lg:block"><ul className="sticky top-28 space-y-1">{HUB.map((s) => <li key={s.id}><a href={`#${s.id}`} className="block rounded-lg px-3 py-2 text-sm font-semibold uppercase tracking-[.1em] text-wine hover:bg-burgundy/10">{s.title}</a></li>)}</ul></nav>

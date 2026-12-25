@@ -43,7 +43,7 @@ export default function CashSpotlight() {
         <Reveal>
           <p className="eyebrow inline-flex items-center gap-3"><span aria-hidden className="h-px w-8 bg-gold/70" />Cash awards<span aria-hidden className="h-px w-8 bg-gold/70" /></p>
         </Reveal>
-        <MaskText text="North India’s biggest cash rewards." className="mx-auto mt-2 max-w-5xl text-[clamp(2.1rem,min(6.4vw,7.6svh),4.8rem)] font-semibold leading-[1.02] text-ivory" />
+        <MaskText text="North India’s Largest Award Pool." className="mx-auto mt-2 max-w-5xl text-[clamp(2.1rem,min(6.4vw,7.6svh),4.8rem)] font-semibold leading-[1.02] text-ivory" />
 
         {/* The number */}
         <div className="relative mx-auto mt-[clamp(.5rem,2svh,1.5rem)] flex max-w-3xl flex-col items-center py-[clamp(.5rem,1.8svh,1.25rem)]">

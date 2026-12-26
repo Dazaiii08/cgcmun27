@@ -1,10 +1,11 @@
 import type { Metadata } from 'next'
-import { Mail } from 'lucide-react'
+import { Mail, Phone } from 'lucide-react'
 import PageHero from '@/components/PageHero'
 import Button from '@/components/Button'
 import { Reveal } from '@/components/Reveal'
 import { SPONSOR_CATEGORIES } from '@/data/sponsors'
 import { SITE } from '@/data/site'
+import PdfActions from '@/components/PdfActions'
 export const metadata: Metadata = { title: 'Sponsors & Partners', description: `Partner with ${SITE.name}, the 10th Edition of CGC International MUN.` }
 
 export default function Sponsors() {
@@ -12,7 +13,7 @@ export default function Sponsors() {
   const subject = encodeURIComponent('Sponsorship enquiry — CGC International MUN 2027')
   return (
     <>
-      <PageHero eyebrow="Partners" title="Stand with the session." lead="Official partners of the 10th Edition will be recognised here, grouped by category." />
+      <PageHero eyebrow="Partners" title="Stand with the session." lead="A legacy built together. Celebrating the distinguished partners who have been part of our journey through the years." />
       <section className="section !pt-12">
         <div className="container-x">
           {shown.length ? shown.map((cat) => (
@@ -35,8 +36,15 @@ export default function Sponsors() {
               <p className="eyebrow">Sponsorship enquiries</p>
               <h2 className="mx-auto mt-3 max-w-2xl text-[clamp(1.8rem,4vw,3rem)] text-ivory">Interested in partnering with the 10th Edition?</h2>
               <p className="mx-auto mt-4 max-w-xl text-parchment/90">Write to the organising team and we will get back to you.</p>
-              <div className="mt-8 flex justify-center"><Button href={`mailto:${SITE.contact.partnerEmail}?subject=${subject}`} variant="gold" external className="!max-w-full !normal-case !tracking-normal break-all"><Mail size={16} className="shrink-0" aria-hidden /> {SITE.contact.partnerEmail}</Button></div>
-            </div>
+<PdfActions file="/downloads/sp.pdf" name="Sponsorship Proposal" variant="gold" className="mt-8 justify-center" />
+<p className="mt-10 text-xs font-bold uppercase tracking-[.22em] text-gold">Or reach us directly</p>
+<div className="mt-4 flex justify-center"><Button href={`mailto:${SITE.contact.partnerEmail}?subject=${subject}`} variant="ghost" external className="!max-w-full !normal-case !tracking-normal break-all"><Mail size={16} className="shrink-0" aria-hidden /> {SITE.contact.partnerEmail}</Button></div>
+<p className="mt-6 text-sm text-parchment/85">Business Development managers</p>
+<div className="mt-3 flex flex-wrap justify-center gap-3">
+  {[['+91 98772 50149', '+919877250149'], ['+91 70099 11708', '+917009911708']].map(([label, tel]) => (
+    <Button key={tel} href={`tel:${tel}`} variant="ghost" external className="!normal-case !tracking-normal"><Phone size={16} className="shrink-0" aria-hidden /> {label}</Button>
+  ))}
+</div>            </div>
           </Reveal>
         </div>
       </section>

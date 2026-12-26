@@ -149,7 +149,7 @@ export default function Home() {
             {/* G — Sponsors */}
       <section className="section overflow-hidden">
         <div className="container-x text-center">
-          <Divider label="Sponsors & partners" />
+          <Divider label="The Partnership Archive" />
         </div>
         {confirmedSponsors.length ? (
           <div className="mt-10"><SponsorMarquee sponsors={confirmedSponsors} /></div>

@@ -60,7 +60,7 @@ export const IMAGES = {
   promo: {
     eventPoster: img('/images/event-poster.jpg', 'CGC International MUN 10th Edition, 30-31 January 2027: committees, cash awards and registration fees', 1200, 1700, 'CGC MUN 2027 poster'),
     sliderPhoto: img('/images/gallery/slider-poster.JPG', 'The CGC International MUN 10th Edition logo printed on a card', 1536, 1024, 'CGC MUN card'),
-    heroLeft: img('/images/gallery/hero-left.jpeg', 'CGC International MUN 10th Edition', 1080, 1350, 'Hero left'),
+    heroLeft: img('/images/gallery/hero-leftt.jpeg', 'CGC International MUN 10th Edition', 1080, 1350, 'Hero left'),
     heroRight: img('/images/gallery/hero-right.jpg', 'CGC International MUN 10th Edition', 1080, 1350, 'Hero right'),
   },
   /** Social evening posters (30 January 2027). */

@@ -1,5 +1,7 @@
 import { SITE } from './site'
+import { ITINERARY_FAQ } from './itinerary'
 export type HubSection = { id: string; title: string; items: { q: string; a: string; pending?: boolean }[] }
+
 
 const TBA = 'To be announced. This will be published here once officially confirmed by the Secretariat.'
 const SOON = 'Coming soon. This will be published here as soon as it is out.'
@@ -11,6 +13,7 @@ export const HUB: HubSection[] = [
     { q: 'How many delegates are expected?', a: 'Approximately 500 delegates, from India and abroad.' },
     { q: 'Which committees will run?', a: 'UNGA, UNHRC, AIPPM, UNCSW, PRAYAAS and the International Press. See the Committees page for each agenda.' },
   ]},
+  { id: 'itinerary', title: 'Conference itinerary', items: ITINERARY_FAQ },
   { id: 'registration', title: 'Registration instructions', items: [
     { q: 'How do I register as a delegate?', a: 'Open the Register page and choose Committees or International Press. Each button opens the registration form in a new tab. Fill it in and submit. Delegate Affairs will confirm your registration after the payment is received.' },
     { q: 'What does registration cost?', a: SITE.registration.fee ?? TBA, pending: !SITE.registration.fee },
@@ -21,8 +24,7 @@ export const HUB: HubSection[] = [
     { q: 'What is the Campus Ambassador programme?', a: 'Bring 5 or more delegates from your institution to receive a certificate, and 15 or more to receive a trophy.' },
   ]},
   { id: 'guidelines', title: 'Delegate guidelines', items: [
-    { q: 'What is the dress code?', a: 'Day 1 (30 January): Western Formals. Day 2 (31 January): Traditional Wear.' },
-    { q: 'Conduct and rules of procedure', a: TBA, pending: true },
+{ q: 'What is the dress code?', a: 'Day 1 (30 January), including Prom & Socials: Western formals. Day 2 (31 January): ethnic wear.' },    { q: 'Conduct and rules of procedure', a: TBA, pending: true },
     { q: 'Position papers', a: SOON, pending: true },
   ]},
   { id: 'resources', title: 'Committee resources', items: [
